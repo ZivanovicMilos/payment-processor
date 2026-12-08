@@ -18,4 +18,8 @@ final class InvalidTransactionException extends DomainException {
     public static function negativeAmount(string $transactionId, string $merchantId): self {
         return new self("Amount za {$transactionId} i $merchantId nije pozitivan.");
     }
+    
+    public static function allowedCurrencies(string $transactionId, string $merchantId): self {
+        return new self("Dozvoljene valute su RSD, EUR and USA za $transactionId i $merchantId");
+    }
 }
